@@ -4,14 +4,35 @@ metadata:
   name: customer
   namespace: argocd
 spec:
-  project: customer
+  project: default
   source:
-    repoURL: file:///home/ivan/education/php/deliverToYouArgoCD
+    repoURL: https://github.com/bmwx591/argocd-test.git
     targetRevision: HEAD
-    path: dev
+    path: ./dev/customer
   destination:
     server: https://kubernetes.default.svc
     namespace: customer
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: service-auth
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/bmwx591/argocd-test.git
+    targetRevision: HEAD
+    path: ./dev/auth
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: service-auth
   syncPolicy:
     automated:
       prune: true

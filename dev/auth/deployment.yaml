@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: service-auth
+  namespace: service-auth
+  labels:
+    app: service-auth
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: service-auth
+  template:
+    metadata:
+      labels:
+        app: service-auth
+    spec:
+      containers:
+      - name: auth-php
+        image: auth-app:0.0.1
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  namespace: service-auth
+  name: service-auth
+spec:
+  selector:
+    app: service-auth
+  ports:
+  - protocol: TCP
+    port: 80
+    targetPort: 80
